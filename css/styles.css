@@ -253,6 +253,52 @@ code { background: #efeee9; padding: .05rem .35rem; border-radius: 5px; font-siz
 .ppista i.fin { border-radius: 0 4px 4px 0; }
 .ppista b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-2); border-radius: 1px; }
 
+/* ---------- 8c. Análisis de extractos ---------- */
+.ext-clave { border: 1px solid #d6d4cc; border-radius: 8px; padding: .5rem .6rem; min-width: 0; flex: 1 1 200px; max-width: 320px; }
+.ext-resumenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 1rem; }
+.ext-resumenes .tarjeta { margin-bottom: 0; }
+.ext-resumenes { margin-bottom: 1rem; }
+.ext-tarjeta { border-top: 5px solid var(--rojo); }
+.ext-pagos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem 1rem; margin: .9rem 0; }
+.ext-pagos > div { display: flex; flex-direction: column; gap: .1rem; }
+.ext-pagos .et { color: var(--ink-2); font-size: .8rem; }
+.ext-pagos b { font-size: 1.1rem; }
+.ext-pagos b.grande { font-size: 1.35rem; }
+.ext-pagos small { font-size: .76rem; color: var(--muted); }
+.ext-cupo { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; margin-bottom: .6rem; }
+.ext-tarjeta details summary { cursor: pointer; color: var(--brand); font-size: .88rem; }
+.ext-detalle { display: flex; flex-direction: column; margin-top: .4rem; }
+.dt { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.dt b { font-variant-numeric: tabular-nums; }
+.dt.tot { border-bottom: 0; font-weight: 700; }
+
+.dona { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.dona svg { flex: none; max-width: 100%; height: auto; }
+.dona .seg { outline: none; stroke: #fff; stroke-width: 2px; }
+.dona .seg:hover, .dona .seg:focus { opacity: .85; }
+.dona .dc1 { font-size: 17px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.dona .dc2 { font-size: 11px; fill: var(--ink-2); text-anchor: middle; }
+.dleyenda { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 2px; }
+.dfila { display: grid; grid-template-columns: 12px 1fr auto 3.2rem; gap: .6rem; align-items: center; padding: .3rem .35rem; border-radius: 8px; font-size: .9rem; outline: none; }
+.dfila:hover, .dfila:focus { background: #f6f5f1; }
+.dfila i { width: 12px; height: 12px; border-radius: 3px; }
+.dfila b { font-variant-numeric: tabular-nums; }
+.dfila small { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .45rem; vertical-align: -1px; }
+
+.ext-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1rem; }
+.ext-dos .tarjeta { margin-bottom: 1rem; }
+.ext-tabla select, .ext-tabla .ext-det { border: 1px solid #d6d4cc; border-radius: 8px; padding: .3rem .4rem; background: #fff; max-width: 220px; width: 100%; font-size: .85rem; }
+.ext-tabla tr.sin td { background: #fff8e6; }
+.ext-tabla td { vertical-align: middle; }
+.ext-sec { display: block; color: var(--muted); font-size: .74rem; }
+.ext-solo { font-size: .85rem; color: var(--ink-2); display: flex; gap: .35rem; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; background: #f6f5f1; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .65rem; font-size: .85rem; }
+.chip i { width: 10px; height: 10px; border-radius: 3px; }
+.chip small { color: var(--muted); }
+.chip .x { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 1rem; line-height: 1; padding: 0 0 0 .1rem; }
+
 /* ---------- 9. Reportes (gráficos) ---------- */
 .btn.activo { background: var(--brand-2); border-color: #9cc39a; font-weight: 600; }
 .grafico { width: 100%; }
