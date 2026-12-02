@@ -100,6 +100,14 @@ Pestaña **Extractos** → escribe la contraseña del PDF → **Elegir PDF…** 
 - "Medir gastos por": **valor de la compra** (lo comprado en el corte) o **cuota facturada**
   (lo que el banco cobra ese mes, incluidas cuotas de compras diferidas anteriores).
 
+## Modo oscuro
+
+Botón ☀️/🌙 en la barra de arriba. La primera vez la app sigue la configuración del celular o
+del computador. Si lo cambias a mano, se recuerda **solo en ese dispositivo** (localStorage,
+clave `porti-herrera-tema`); no viaja a Drive, así que cada uno puede tener el suyo.
+Los colores están en `css/styles.css` como variables: bloque `:root` (claro) y bloque
+"Modo oscuro" (oscuro). Los gráficos usan esas mismas variables (`--c-azul`, `--c-verde`, …).
+
 ## Exportar
 
 Ajustes → **Exportar datos (CSV)**: gastos, ingresos, movimientos de ahorro, saldos,

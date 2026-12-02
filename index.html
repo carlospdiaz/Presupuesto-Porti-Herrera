@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2e5e3a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f3d27" media="(prefers-color-scheme: dark)">
   <title>Porti-Herrera · Finanzas</title>
+  <!-- Tema elegido a mano en este dispositivo: se aplica antes de pintar para evitar el destello blanco.
+       Solo vive en localStorage; no se sincroniza por Drive. -->
+  <script>
+    try {
+      var t = localStorage.getItem('porti-herrera-tema');
+      if (t === 'claro' || t === 'oscuro') document.documentElement.setAttribute('data-tema', t);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -21,6 +32,7 @@
       <a href="#ajustes" data-vista="ajustes">Ajustes</a>
     </nav>
     <button id="nube" data-accion="ir-ajustes" data-fase="local">◌ Solo en este dispositivo</button>
+    <button id="tema" type="button" data-accion="cambiar-tema" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">🌙</button>
   </header>
 
   <!-- Contenido de la vista activa -->
