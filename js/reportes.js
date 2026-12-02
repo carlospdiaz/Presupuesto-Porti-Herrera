@@ -262,6 +262,7 @@ const Reportes = (() => {
       </div>
       ${graficoPeriodos(R)}
       ${graficoCategorias(R)}
+      ${Extractos.seccionReporte(r.p0, r.p1)}
       ${graficoAhorros(R)}
       ${tabla(R)}
       ${topGastos(R)}`;

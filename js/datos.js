@@ -6,6 +6,10 @@
      ingresos[]     : { id, fecha, cat, concepto, valor, comentario, por, mod }
      cuentas[]      : { id, clase:'ahorro'|'deuda', nombre, lugar, mod }
      movCuentas[]   : { id, fecha, cuenta, tipo:'saldo'|'mas'|'menos', valor, comentario, por, mod }
+     extractos[]    : resumen de cada extracto de tarjeta { id, contrato, periodo, pagos, cupo, detalle, mod }
+     movTarjeta[]   : movimientos del extracto { id, extracto, fecha, descripcion, valor, cuotas, seccion, cat, mod }
+     catExtracto[]  : categorías agregadas por ustedes { id, nombre, mod } (las sugeridas viven en el código)
+     reglasExtracto[]: comercio → categoría aprendida { id:'r:COMERCIO', cat, mod }
      borrados{}     : { id: marcaDeTiempo } — "lápidas" para que un borrado se propague
    `mod` (marca de tiempo) permite combinar los cambios de dos personas
    registro por registro: gana la versión más reciente.
@@ -14,7 +18,8 @@
 const Datos = (() => {
   const CLAVE = 'porti-herrera.v1';
   const CLAVE_ANTIGUA = 'bupeta.v1';     // nombre anterior de la app: se lee una vez si existe
-  const COLECCIONES = ['presupuestos', 'gastos', 'ingresos', 'cuentas', 'movCuentas'];
+  const BASE = ['presupuestos', 'gastos', 'ingresos', 'cuentas', 'movCuentas'];
+  const COLECCIONES = [...BASE, 'extractos', 'movTarjeta', 'catExtracto', 'reglasExtracto'];
   let db = null;
   let rev = 0;
   let autor = '';
@@ -26,7 +31,7 @@ const Datos = (() => {
   const clave = (col, x) => (col === 'presupuestos' ? 'p:' + x.desde : x.id);
 
   function valido(o) {
-    return o && (o.version === 1 || o.version === 2) && o.ajustes && COLECCIONES.every((k) => Array.isArray(o[k]));
+    return o && (o.version === 1 || o.version === 2) && o.ajustes && BASE.every((k) => Array.isArray(o[k]));
   }
   /* v1 → v2: agrega marcas de tiempo y lápidas; el mes pasa a iniciar el 25 */
   function migrar(o) {
@@ -34,8 +39,9 @@ const Datos = (() => {
       o.version = 2;
       o.borrados = {};
       o.ajustes = { ...o.ajustes, diaInicio: 25, mod: 0 };
-      for (const col of COLECCIONES) for (const x of o[col]) x.mod = x.mod || 0;
+      for (const col of BASE) for (const x of o[col]) x.mod = x.mod || 0;
     }
+    for (const col of COLECCIONES) if (!Array.isArray(o[col])) o[col] = [];   // colecciones nuevas
     o.borrados = o.borrados || {};
     return o;
   }
@@ -86,6 +92,31 @@ const Datos = (() => {
       db.movCuentas.forEach((m) => { if (m.cuenta === id) db.borrados[m.id] = Math.max(t, despuesDe(m)); });
       db.movCuentas = db.movCuentas.filter((m) => m.cuenta !== id);
     }
+    guardar();
+  }
+
+  /* ---- Operaciones en lote (un solo guardado / una sola subida a Drive) ---- */
+  function guardarVarios(col, filas) {               // inserta o reemplaza por id
+    const pos = new Map(db[col].map((x, i) => [x.id, i]));
+    for (const f of filas) {
+      const i = pos.get(f.id);
+      f.mod = despuesDe(i === undefined ? null : db[col][i]);
+      if (autor && !f.por) f.por = autor;
+      if (i === undefined) { pos.set(f.id, db[col].length); db[col].push(f); } else db[col][i] = f;
+    }
+    guardar();
+  }
+  function actualizarVarios(col, cambiosPorId) {      // Map id → cambios
+    for (const fila of db[col]) {
+      const c = cambiosPorId.get(fila.id);
+      if (c) Object.assign(fila, c, { mod: despuesDe(fila) });
+    }
+    guardar();
+  }
+  function eliminarVarios(col, ids) {
+    const fuera = new Set(ids);
+    for (const x of db[col]) if (fuera.has(x.id)) db.borrados[x.id] = despuesDe(x);
+    db[col] = db[col].filter((x) => !fuera.has(x.id));
     guardar();
   }
 
@@ -161,7 +192,8 @@ const Datos = (() => {
   }
 
   return {
-    cargar, guardar, agregar, actualizar, eliminar, guardarPresupuesto, ajustar, fusionar,
+    cargar, guardar, agregar, actualizar, eliminar, guardarVarios, actualizarVarios, eliminarVarios,
+    guardarPresupuesto, ajustar, fusionar,
     exportar, importar, vaciar,
     get: () => db, rev: () => rev,
     alCambiar: (fn) => { oyente = fn; },

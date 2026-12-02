@@ -4,7 +4,7 @@
 const App = (() => {
   const RUTAS = {
     inicio: Vistas.inicio, hoja: Vistas.hoja, movimientos: Vistas.movimientos,
-    ahorros: Vistas.ahorros, presupuesto: Vistas.presupuesto, reportes: Reportes.vista, ajustes: Vistas.ajustes,
+    ahorros: Vistas.ahorros, presupuesto: Vistas.presupuesto, extractos: Extractos.vista, reportes: Reportes.vista, ajustes: Vistas.ajustes,
   };
   const st = Vistas.st;
   const ruta = () => (RUTAS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio');
@@ -40,6 +40,14 @@ const App = (() => {
     'tab-mov': (el) => { st.tabMov = el.dataset.tab; render(); },
     'ver-cat': (el) => { st.catAbierta = st.catAbierta === el.dataset.cat ? null : el.dataset.cat; render(); },
     'rep-preset': (el) => { Reportes.preset(el.dataset.p); render(); },
+
+    /* Análisis de extractos */
+    'ext-agregar-cat': () => {
+      const campo = document.getElementById('ext-nueva');
+      if (Extractos.agregarCategoria(campo.value)) render();
+    },
+    'ext-borrar-cat': (el) => Extractos.borrarCategoria(el.dataset.cat),
+    'ext-borrar': (el) => Extractos.borrarExtracto(el.dataset.id),
 
     'agregar-linea': () => { st.borrador.lineas.push({ cat: '', concepto: '', valor: 0 }); render(); },
     'quitar-linea': (el) => { st.borrador.lineas.splice(+el.dataset.i, 1); render(); },
@@ -115,6 +123,26 @@ const App = (() => {
   /* ---------- 6.2 Entradas dentro de las vistas ---------- */
   function alEscribir(e) {
     const el = e.target;
+    if (el.id === 'ext-archivo') {                                 // extractos: cargar PDF
+      if (e.type === 'change' && el.files.length) Extractos.importar([...el.files]);
+      return;
+    }
+    if (el.closest('#ext-opc') || el.id === 'ext-solo') {          // extractos: corte, tarjeta, medida, filtro
+      if (e.type !== 'change') return;
+      const s = Extractos.estado();
+      if (el.id === 'ext-solo') s.soloSin = el.checked; else s[el.name] = el.value;
+      render();
+      return;
+    }
+    if (el.classList.contains('ext-cat')) {                        // extractos: categoría de un movimiento
+      if (e.type === 'change') Extractos.categorizar(el.dataset.mov, el.value);
+      return;
+    }
+    if (el.classList.contains('ext-det')) {                        // extractos: detalle escrito a mano
+      if (e.type === 'change') Extractos.ponerDetalle(el.dataset.mov, el.value);
+      return;
+    }
+    if (el.id === 'ext-clave' || el.id === 'ext-nueva') return;
     if (el.closest('#rep-opc')) {                                  // rango / agrupación de Reportes
       if (e.type !== 'change') return;
       const r = Reportes.estado();

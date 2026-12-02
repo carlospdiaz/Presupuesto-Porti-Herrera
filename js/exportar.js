@@ -87,6 +87,18 @@ const Exportar = (() => {
         ['% usado', (f) => (f.pres ? Math.round((f.gast / f.pres) * 1000) / 10 : '')],
       ]];
     } },
+    tarjetas: { nombre: 'tarjetas-movimientos', t: 'Movimientos de tarjetas (extractos)', crear: ({ desde, hasta }) => {
+      const db = Datos.get(), ext = new Map(db.extractos.map((x) => [x.id, x]));
+      const filas = db.movTarjeta.filter((m) => m.fecha >= desde && m.fecha <= hasta).sort((a, b) => a.fecha.localeCompare(b.fecha));
+      const tarjeta = (m) => { const x = ext.get(m.extracto); return x ? `${x.programa || 'Tarjeta'} ${x.contrato.slice(-4)}` : ''; };
+      return [filas, [
+        ['Fecha', (m) => m.fecha], ['Periodo', (m) => periodo(Motor.periodoDe(m.fecha))], ['Tarjeta', tarjeta],
+        ['Corte', (m) => ext.get(m.extracto)?.periodo.fin.slice(0, 7) || ''], ['Tipo', (m) => m.seccion],
+        ['Descripción', (m) => m.descripcion], ['Detalle', (m) => m.detalle || ''], ['Categoría', (m) => m.cat],
+        ['Valor', (m) => +m.valor || 0], ['Cuota', (m) => `${m.cuota}/${m.cuotas}`], ['Cobrado este mes', (m) => +m.capital || 0],
+        ['Saldo pendiente', (m) => +m.pendiente || 0],
+      ]];
+    } },
   };
 
   function tabla(clave, opc, posiciones = null) {
