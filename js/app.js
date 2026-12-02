@@ -18,8 +18,44 @@ const App = (() => {
     window.scrollTo(0, y);
   }
 
+  /* ---------- 6.0 Tema claro / oscuro (solo visual, guardado en este dispositivo) ----------
+     Sin elección guardada sigue al sistema; al tocar el botón se guarda en localStorage.
+     No pasa por Datos ni por Drive: cada uno tiene el suyo. */
+  const Tema = (() => {
+    const CLAVE = 'porti-herrera-tema', raiz = document.documentElement;
+    const sistema = window.matchMedia('(prefers-color-scheme: dark)');
+    const actual = () => raiz.getAttribute('data-tema') || (sistema.matches ? 'oscuro' : 'claro');
+    function pintar() {
+      const oscuro = actual() === 'oscuro', b = document.getElementById('tema');
+      if (b) {
+        b.textContent = oscuro ? '☀️' : '🌙';
+        const t = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+        b.setAttribute('aria-label', t); b.title = t;
+      }
+      // Color de la barra del navegador en el celular
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+        if (raiz.hasAttribute('data-tema')) m.removeAttribute('media');
+        m.setAttribute('content', oscuro ? '#1f3d27' : '#2e5e3a');
+      });
+    }
+    function alternar() {
+      const nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+      raiz.setAttribute('data-tema', nuevo);
+      try { localStorage.setItem(CLAVE, nuevo); } catch (e) { /* modo privado: solo dura la sesión */ }
+      pintar();
+    }
+    function iniciar() {
+      pintar();
+      const alCambiar = () => { if (!raiz.hasAttribute('data-tema')) pintar(); };
+      if (sistema.addEventListener) sistema.addEventListener('change', alCambiar);
+      else if (sistema.addListener) sistema.addListener(alCambiar);
+    }
+    return { iniciar, alternar, actual };
+  })();
+
   /* ---------- 6.1 Acciones (clic en cualquier [data-accion]) ---------- */
   const ACCIONES = {
+    'cambiar-tema': () => Tema.alternar(),
     'registrar': () => Form.gasto(),
     'nuevo-gasto': (el) => Form.gasto(null, { cat: el.dataset.cat }),
     'editar-gasto': (el) => Form.gasto(buscar('gastos', el.dataset.id)),
@@ -183,6 +219,7 @@ const App = (() => {
 
   /* ---------- 6.3 Arranque ---------- */
   function iniciar() {
+    Tema.iniciar();
     Datos.cargar();
     Form.iniciar();
     Reportes.iniciar();
@@ -200,7 +237,7 @@ const App = (() => {
     Nube.iniciar().finally(render);                                // al volver de Google, repinta con los datos del Drive
   }
 
-  return { iniciar, render };
+  return { iniciar, render, Tema };
 })();
 
 document.addEventListener('DOMContentLoaded', App.iniciar);

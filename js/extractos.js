@@ -12,13 +12,14 @@ const Extractos = (() => {
   const { esc, dinero, miles } = UI;
   const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   const SIN = 'Sin clasificar', PAGOS = 'Pagos y abonos', INTERESES = 'Intereses y comisiones';
-  const GRIS = '#b9b7ae';
+  const GRIS = 'var(--c-gris)';
 
-  /* ---------- 10.1 Categorías sugeridas (color fijo por categoría, máx. 8 colores) ---------- */
+  /* ---------- 10.1 Categorías sugeridas (color fijo por categoría, máx. 8 colores) ----------
+     Los colores son variables CSS (styles.css) para que se ajusten en modo claro y oscuro. */
   const CATS_BASE = [
-    ['Transporte', '#2a78d6'], ['Comida y domicilios', '#eb6834'], ['Mercado y supermercado', '#1baf7a'],
-    ['Shopping', '#eda100'], ['Suscripciones', '#e87ba4'], ['Salud y farmacia', '#008300'],
-    ['Viajes y trámites', '#4a3aa7'], ['Hogar y ferretería', '#e34948'],
+    ['Transporte', 'var(--c-azul)'], ['Comida y domicilios', 'var(--c-naranja)'], ['Mercado y supermercado', 'var(--c-verde)'],
+    ['Shopping', 'var(--c-amarillo)'], ['Suscripciones', 'var(--c-rosa)'], ['Salud y farmacia', 'var(--c-verde2)'],
+    ['Viajes y trámites', 'var(--c-violeta)'], ['Hogar y ferretería', 'var(--c-rojo)'],
     ['Compras varias'], ['Entretenimiento y salidas'], ['Educación'], [INTERESES], [SIN], [PAGOS],
   ];
   const COLOR = new Map(CATS_BASE.filter((c) => c[1]).map(([n, c]) => [n, c]));
@@ -355,7 +356,7 @@ const Extractos = (() => {
       const t = UI.tip(f.nombre, [{ c: f.color, n: `${Math.round((f.valor / suma) * 1000) / 10}% · ${f.n} mov.`, v: dinero(f.valor) },
         ...f.miembros?.map((x) => ({ n: x, v: '' })) || []]);
       f.tip = t;
-      return `<path class="seg" d="${d}" fill="${f.color}" data-tip="${t}" tabindex="0"/>`;
+      return `<path class="seg" d="${d}" style="fill:${f.color}" data-tip="${t}" tabindex="0"/>`;
     }).join('');
     const leyenda = filas.map((f) => `<div class="dfila" data-tip="${f.tip}" tabindex="0"><i style="background:${f.color}"></i>
       <span>${esc(f.nombre)}</span><b>${dinero(f.valor)}</b><small>${Math.round((f.valor / suma) * 100)}%</small></div>`).join('');

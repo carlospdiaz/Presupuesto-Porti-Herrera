@@ -138,8 +138,8 @@ const Vistas = (() => {
         x += v; return s;
       }).join('');
       const t2 = UI.tip(I.cats[c], [
-        { c: '#52514e', n: 'Presupuesto', v: dinero(p) }, { c: '#2a78d6', n: 'Gastado', v: dinero(g) },
-        exceso ? { c: '#d03b3b', n: 'Excedido', v: dinero(exceso) } : { c: '#4a3aa7', n: 'Ahorro potencial', v: dinero(sobra) }]);
+        { c: 'var(--c-ref)', n: 'Presupuesto', v: dinero(p) }, { c: 'var(--c-azul)', n: 'Gastado', v: dinero(g) },
+        exceso ? { c: 'var(--critico)', n: 'Excedido', v: dinero(exceso) } : { c: 'var(--c-violeta)', n: 'Ahorro potencial', v: dinero(sobra) }]);
       return `<div class="pfila" data-tip="${t2}" tabindex="0"><span class="hnom">${esc(I.cats[c])}</span>
         <span class="ppista">${html}${p > 0 ? `<b style="left:${pc(p)}%"></b>` : ''}</span>
         <span class="hval">${exceso ? `<span class="neg">▲ Excedido ${dinero(exceso)}</span>` : `${dinero(sobra)}<small>sin gastar</small>`}
@@ -187,8 +187,8 @@ const Vistas = (() => {
       <div class="tarjeta"><h2>Presupuesto, gasto y ahorro potencial</h2>
         <p class="sub" style="margin:-.35rem 0 .6rem">Si no gastan lo que queda, este mes ahorrarían
           <b class="violeta">${dinero(potencial)}</b> adicionales.</p>
-        <div class="leyenda"><span><i class="r" style="--c:#2a78d6"></i>Gastado</span><span><i class="r" style="--c:#4a3aa7"></i>Ahorro potencial</span>
-          <span><i class="r" style="--c:#d03b3b"></i>▲ Exceso</span><span><i class="l" style="--c:#52514e"></i>Presupuesto</span></div>
+        <div class="leyenda"><span><i class="r" style="--c:var(--c-azul)"></i>Gastado</span><span><i class="r" style="--c:var(--c-violeta)"></i>Ahorro potencial</span>
+          <span><i class="r" style="--c:var(--critico)"></i>▲ Exceso</span><span><i class="l" style="--c:var(--c-ref)"></i>Presupuesto</span></div>
         <div class="hbarras">${barras || '<p class="vacio">Sin presupuesto.</p>'}</div></div>
 
       <div class="tarjeta"><div class="entre"><h2>Últimos gastos del mes</h2><a href="#movimientos" class="btn mini">Ver todos</a></div>

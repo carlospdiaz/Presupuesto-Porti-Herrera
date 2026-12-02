@@ -9,7 +9,8 @@
    ============================================================ */
 const Reportes = (() => {
   const { esc, dinero, miles } = UI;
-  const C = { gastos: '#2a78d6', ingresos: '#1baf7a', ahorro: '#4a3aa7', deuda: '#eb6834', ref: '#52514e' };
+  /* Colores como variables CSS: se ajustan solos en modo claro y oscuro */
+  const C = { gastos: 'var(--c-azul)', ingresos: 'var(--c-verde)', ahorro: 'var(--c-violeta)', deuda: 'var(--c-naranja)', ref: 'var(--c-ref)' };
   const GRAN = { mes: 'Mes', trim: 'Trimestre', sem: 'Semestre', anio: 'Año' };
   const MES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
@@ -105,7 +106,7 @@ const Reportes = (() => {
   function barra(x, y, w, h, color) {
     if (h <= 0) return '';
     const r = Math.min(4, w / 2, h);
-    return `<path d="M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z" fill="${color}"/>`;
+    return `<path d="M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z" style="fill:${color}"/>`;
   }
   const tip = UI.tip;                             // tooltips compartidos (se pintan con textContent)
   const ancho = () => Math.max(300, Math.min(1100, (document.getElementById('vista')?.clientWidth || 900) - 80));
@@ -173,8 +174,8 @@ const Reportes = (() => {
     const { tope, ticks } = escalaY(max), y = (v) => m.t + ih - (v / tope) * ih, x = (i) => m.l + i * banda + banda / 2;
     const cadaN = Math.ceil(nB / Math.max(1, Math.floor(iw / 64)));
     const linea = (vals, color, dash) => `<path d="${Array.from(vals, (v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join('')}"
-      fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" ${dash ? 'stroke-dasharray="6 4"' : ''}/>`
-      + Array.from(vals, (v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/>`).join('');
+      fill="none" style="stroke:${color}" stroke-width="2" stroke-linejoin="round" ${dash ? 'stroke-dasharray="6 4"' : ''}/>`
+      + Array.from(vals, (v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" style="fill:${color};stroke:var(--surface)" stroke-width="2"/>`).join('');
     let s = ticks.map((t) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>
       <text class="eje" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${corto(t)}</text>`).join('');
     s += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
