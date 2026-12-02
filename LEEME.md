@@ -17,6 +17,8 @@ Google Drive.
 | `js/vistas.js` | Pantallas |
 | `js/formularios.js` | Registrar / editar |
 | `js/exportar.js` | Exportación a CSV |
+| `js/reportes.js` | Pestaña Reportes y sus gráficos |
+| `js/extractos.js` | Análisis de extractos de tarjeta (lector de PDF, clasificación, gráfico circular) |
 | `js/nube.js` | Sincronización con Google Drive |
 | `js/app.js` | Navegación y eventos |
 
@@ -83,8 +85,23 @@ Desde ahí cada cambio se sube en segundos y la app revisa cada 45 s si el otro 
 La barra superior muestra el estado: ☁ Sincronizado · ↻ Sincronizando · ⚠ Sin conexión.
 La sesión de Google dura una hora; al volver a la app se renueva sola (si no, toca el aviso ⚠).
 
+## Análisis de extractos de tarjeta
+
+Pestaña **Extractos** → escribe la contraseña del PDF → **Elegir PDF…** (puedes elegir varios).
+
+- El PDF se lee en el navegador con pdf.js; **ni el PDF ni la contraseña se guardan ni se suben**.
+  Solo los movimientos extraídos viajan a Drive, como el resto de los datos.
+- Formato soportado: extractos de tarjeta de crédito **DAVIbank**. La app verifica que las compras
+  leídas sumen lo mismo que el "Valor transacciones del periodo" del banco (✓ cuadra).
+- Cada gasto se clasifica solo por palabras clave; cuando cambias la categoría de un comercio,
+  la app lo recuerda y clasifica igual sus otras compras (en los dos dispositivos).
+- Algunos movimientos vienen **sin descripción desde el banco**: escríbeles el detalle en la tabla.
+- Volver a cargar un extracto lo actualiza sin perder lo ya clasificado.
+- "Medir gastos por": **valor de la compra** (lo comprado en el corte) o **cuota facturada**
+  (lo que el banco cobra ese mes, incluidas cuotas de compras diferidas anteriores).
+
 ## Exportar
 
 Ajustes → **Exportar datos (CSV)**: gastos, ingresos, movimientos de ahorro, saldos,
-presupuesto y resumen mensual por categoría. Separador `;` para Excel en español
-o `,` para Python / Power BI. En Movimientos puedes exportar solo lo filtrado.
+presupuesto, resumen mensual por categoría y movimientos de tarjetas. Separador `;` para
+Excel en español o `,` para Python / Power BI. En Movimientos puedes exportar solo lo filtrado.
